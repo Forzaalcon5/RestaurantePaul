@@ -1,0 +1,420 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #3a2c1a 0%, #2d4a2d 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 700px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.perfil-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.perfil-container h2 {
+    color: #2d4a2d;
+    font-size: 32px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #3a2c1a;
+}
+
+/* Avatar Section */
+.avatar-section {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    border: 2px dashed #e8e8e8;
+}
+
+.avatar-container {
+    display: inline-block;
+    position: relative;
+}
+
+.avatar-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #2d4a2d;
+    object-fit: cover;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.avatar-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Mensajes */
+.msg {
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-weight: 500;
+    text-align: center;
+    animation: slideIn 0.5s ease-out;
+    border: 2px solid transparent;
+}
+
+.msg.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+.msg.success {
+    background: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+/* Formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: #2d4a2d;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="file"] {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e8e8e8;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f8f8f8;
+    font-family: inherit;
+    color: #333;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="file"]:focus {
+    outline: none;
+    border-color: #2d4a2d;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(45, 74, 45, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Campos deshabilitados y readonly */
+input:disabled,
+input[readonly] {
+    background: #e9ecef;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* Input file personalizado */
+input[type="file"] {
+    padding: 12px;
+    border: 2px dashed #e8e8e8;
+    background: #fafafa;
+    cursor: pointer;
+}
+
+input[type="file"]:hover {
+    border-color: #2d4a2d;
+    background: #f0f8f0;
+}
+
+input[type="file"]::file-selector-button {
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 15px;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: linear-gradient(135deg, #3a5c3a 0%, #2d4a2d 100%);
+    transform: translateY(-2px);
+}
+
+small {
+    color: #666;
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+    font-style: italic;
+}
+
+/* Placeholder */
+input::placeholder {
+    color: #a0a0a0;
+    transition: color 0.3s ease;
+}
+
+input:focus::placeholder {
+    color: transparent;
+}
+
+/* Botones */
+.btn-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+input[type="submit"],
+.btn {
+    padding: 16px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: inline-block;
+    flex: 1;
+    min-width: 180px;
+}
+
+input[type="submit"] {
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background: linear-gradient(135deg, #3a5c3a 0%, #2d4a2d 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(45, 74, 45, 0.4);
+}
+
+.btn-red {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    color: white;
+}
+
+.btn-red:hover {
+    background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.4);
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Efectos adicionales */
+.perfil-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #2d4a2d, #3a2c1a, #2d4a2d);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+/* Animaciones escalonadas */
+.form-group {
+    animation: fadeIn 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.2s; }
+.form-group:nth-child(3) { animation-delay: 0.3s; }
+.form-group:nth-child(4) { animation-delay: 0.4s; }
+.form-group:nth-child(5) { animation-delay: 0.5s; }
+.form-group:nth-child(6) { animation-delay: 0.6s; }
+.btn-container { animation-delay: 0.7s; }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .perfil-container {
+        padding: 30px 25px;
+    }
+    
+    .perfil-container h2 {
+        font-size: 28px;
+    }
+    
+    .avatar-image {
+        width: 130px;
+        height: 130px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="file"] {
+        padding: 13px 16px;
+        font-size: 15px;
+    }
+    
+    input[type="submit"],
+    .btn {
+        padding: 15px 25px;
+        font-size: 15px;
+    }
+    
+    .btn-container {
+        flex-direction: column;
+    }
+    
+    input[type="submit"],
+    .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .perfil-container {
+        padding: 25px 20px;
+    }
+    
+    .perfil-container h2 {
+        font-size: 24px;
+    }
+    
+    .avatar-image {
+        width: 120px;
+        height: 120px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="file"] {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+    
+    input[type="submit"],
+    .btn {
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+    
+    label {
+        font-size: 13px;
+    }
+    
+    .avatar-section {
+        padding: 15px;
+    }
+}
+
+/* Validación visual */
+input:required:valid {
+    border-color: #2d4a2d;
+    border-left: 4px solid #2d4a2d;
+}
+
+/* Estilos específicos para campo de contraseña */
+input[type="password"] {
+    letter-spacing: 2px;
+}
+
+input[type="password"]::placeholder {
+    letter-spacing: 0;
+}
+
+/* Previsualización de imagen seleccionada (JavaScript necesario) */
+.image-preview {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.preview-image {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 10px;
+    border: 2px solid #e8e8e8;
+    margin-top: 10px;
+    display: none;
+}

@@ -1,0 +1,281 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #3a2c1a 0%, #2d4a2d 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Perfil Container */
+.perfil-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.perfil-container h2 {
+    color: #2d4a2d;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Contenedores de tablas */
+.usuarios-container,
+.platos-container,
+.reservas-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.usuarios-container h3,
+.platos-container h3,
+.reservas-container h3 {
+    color: #2d4a2d;
+    font-size: 24px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #3a2c1a;
+    font-weight: 600;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #3a5c3a 0%, #2d4a2d 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(45, 74, 45, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-red {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+}
+
+.btn-red:hover {
+    background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+    box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+}
+
+thead th {
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+tbody tr:hover {
+    background: #f8f8f8;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+tbody td {
+    padding: 15px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+/* Imágenes de platos */
+img {
+    border-radius: 8px;
+    border: 2px solid #e8e8e8;
+    transition: all 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.05);
+    border-color: #2d4a2d;
+}
+
+/* Mensajes */
+.msg {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.msg.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Estados de disponibilidad */
+td:contains('Sí') {
+    color: #2d4a2d;
+    font-weight: 600;
+}
+
+td:contains('No') {
+    color: #8B4513;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard {
+        padding: 10px;
+    }
+    
+    .perfil-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .usuarios-container,
+    .platos-container,
+    .reservas-container {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    thead th,
+    tbody td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+    
+    .btn {
+        padding: 10px 15px;
+        font-size: 12px;
+        margin: 2px;
+    }
+}
+
+/* Animaciones */
+.perfil-container,
+.usuarios-container,
+.platos-container,
+.reservas-container {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efectos de hover en filas de tabla */
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+tbody tr:nth-child(even):hover {
+    background: #f0f0f0;
+}
+
+/* Botones de acción en tabla */
+td a.btn {
+    padding: 8px 15px;
+    margin: 2px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+/* Estilos para textos especiales */
+td:first-child {
+    font-weight: 600;
+    color: #2d4a2d;
+}
+
+/* Badges para estados */
+.disponible-si {
+    background: #2d4a2d;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.disponible-no {
+    background: #8B4513;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}

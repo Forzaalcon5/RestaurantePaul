@@ -1,0 +1,311 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #3a2c1a 0%, #2d4a2d 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    max-width: 500px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.form-container h2 {
+    color: #2d4a2d;
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #3a2c1a;
+}
+
+/* Mensajes de error */
+.error {
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-weight: 500;
+    text-align: center;
+    animation: slideIn 0.5s ease-out;
+    background: #f8d7da;
+    color: #721c24;
+    border: 2px solid #f5c6cb;
+}
+
+/* Formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label {
+    color: #2d4a2d;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="number"],
+input[type="text"] {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #e8e8e8;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f8f8f8;
+    font-family: inherit;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: #2d4a2d;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(45, 74, 45, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Remover flechas de inputs number */
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Botones */
+button[type="submit"],
+.btn-guardar {
+    padding: 16px 30px;
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    box-shadow: 0 5px 15px rgba(45, 74, 45, 0.3);
+    width: 100%;
+}
+
+button[type="submit"]:hover,
+.btn-guardar:hover {
+    background: linear-gradient(135deg, #3a5c3a 0%, #2d4a2d 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(45, 74, 45, 0.4);
+}
+
+/* Botón cancelar (si lo agregas) */
+.btn-cancelar {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: inline-block;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.btn-cancelar:hover {
+    background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.3);
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Efectos de placeholder */
+input::placeholder {
+    color: #a0a0a0;
+    transition: color 0.3s ease;
+}
+
+input:focus::placeholder {
+    color: transparent;
+}
+
+/* Efectos adicionales */
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #2d4a2d, #3a2c1a, #2d4a2d);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+/* Animaciones escalonadas para los elementos del formulario */
+form > * {
+    animation: fadeIn 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+label:nth-child(1) { animation-delay: 0.1s; }
+input:nth-child(2) { animation-delay: 0.2s; }
+label:nth-child(3) { animation-delay: 0.3s; }
+input:nth-child(4) { animation-delay: 0.4s; }
+label:nth-child(5) { animation-delay: 0.5s; }
+input:nth-child(6) { animation-delay: 0.6s; }
+button[type="submit"] { animation-delay: 0.7s; }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Estilos para los campos requeridos */
+input:required {
+    border-left: 4px solid #2d4a2d;
+}
+
+input:required:valid {
+    border-left: 4px solid #28a745;
+}
+
+input:required:invalid:not(:focus):not(:placeholder-shown) {
+    border-left: 4px solid #dc3545;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .form-container {
+        padding: 30px 25px;
+    }
+    
+    .form-container h2 {
+        font-size: 24px;
+    }
+    
+    input[type="number"],
+    input[type="text"] {
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+    
+    button[type="submit"],
+    .btn-guardar,
+    .btn-cancelar {
+        padding: 14px 25px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-container {
+        padding: 25px 20px;
+    }
+    
+    .form-container h2 {
+        font-size: 22px;
+    }
+    
+    input[type="number"],
+    input[type="text"] {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+    
+    button[type="submit"],
+    .btn-guardar,
+    .btn-cancelar {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    label {
+        font-size: 13px;
+    }
+}
+
+/* Estilo para el número de reserva en el título */
+.form-container h2 span {
+    color: #3a2c1a;
+    font-weight: 700;
+}
+
+/* Mensajes de confirmación */
+.success {
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-weight: 500;
+    text-align: center;
+    animation: slideIn 0.5s ease-out;
+    background: #d4edda;
+    color: #155724;
+    border: 2px solid #c3e6cb;
+}

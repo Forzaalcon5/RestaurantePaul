@@ -1,0 +1,337 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #3a2c1a 0%, #2d4a2d 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Perfil Container */
+.perfil-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.avatar-section {
+    margin-bottom: 25px;
+}
+
+.avatar-container {
+    display: inline-block;
+    border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+    box-shadow: 0 8px 25px rgba(45, 74, 45, 0.3);
+}
+
+.avatar-image {
+    border-radius: 50%;
+    border: 4px solid white;
+    transition: all 0.3s ease;
+}
+
+.avatar-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.perfil-container h2 {
+    color: #2d4a2d;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-size: 14px;
+    margin: 8px;
+    box-shadow: 0 5px 15px rgba(45, 74, 45, 0.2);
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #3a5c3a 0%, #2d4a2d 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(45, 74, 45, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-red {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+}
+
+.btn-red:hover {
+    background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.4);
+}
+
+/* Contenedor de Reservas */
+.reservas-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.reservas-container h3 {
+    color: #2d4a2d;
+    font-size: 26px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #3a2c1a;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+}
+
+thead th {
+    color: white;
+    padding: 18px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-size: 14px;
+    border: none;
+}
+
+tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+tbody tr:hover {
+    background: #f8f8f8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+tbody td {
+    padding: 16px;
+    border-bottom: 1px solid #e8e8e8;
+    font-size: 15px;
+}
+
+/* Estados de disponibilidad */
+td:contains('Sí') {
+    color: #2d4a2d;
+    font-weight: 600;
+    background: #e8f5e8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+td:contains('No') {
+    color: #8B4513;
+    font-weight: 600;
+    background: #f5e8e8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Botones en tabla */
+td a.btn {
+    padding: 8px 16px;
+    margin: 2px 4px;
+    font-size: 12px;
+    display: inline-block;
+    border-radius: 6px;
+}
+
+/* Mensaje sin reservas */
+td[colspan="6"] {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 40px;
+    font-size: 16px;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efectos de hover en filas de tabla */
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+tbody tr:nth-child(even):hover {
+    background: #f0f0f0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .perfil-container {
+        padding: 25px 20px;
+    }
+    
+    .reservas-container {
+        padding: 25px 20px;
+    }
+    
+    .perfil-container h2 {
+        font-size: 24px;
+    }
+    
+    .reservas-container h3 {
+        font-size: 22px;
+    }
+    
+    .btn {
+        padding: 12px 20px;
+        font-size: 13px;
+        margin: 5px;
+        display: block;
+        width: 100%;
+    }
+    
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    thead th,
+    tbody td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+    
+    .avatar-container {
+        transform: scale(0.9);
+    }
+}
+
+@media (max-width: 480px) {
+    .perfil-container h2 {
+        font-size: 20px;
+    }
+    
+    .reservas-container h3 {
+        font-size: 18px;
+    }
+    
+    thead th,
+    tbody td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+    
+    td a.btn {
+        padding: 6px 12px;
+        font-size: 11px;
+        margin: 1px 2px;
+    }
+}
+
+/* Efectos adicionales */
+.perfil-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #2d4a2d, #3a2c1a, #2d4a2d);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+.reservas-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #3a2c1a, #2d4a2d, #3a2c1a);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+/* Mejora para los botones de acción */
+td:last-child {
+    text-align: center;
+}
+
+/* Estilo para el mensaje de no reservas */
+tbody tr td[colspan="6"] {
+    background: #f8f9fa;
+    color: #6c757d;
+    font-size: 16px;
+    padding: 40px;
+    text-align: center;
+}

@@ -1,0 +1,378 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #3a2c1a 0%, #2d4a2d 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.dashboard {
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Perfil Container */
+.perfil-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.perfil-container h2 {
+    color: #2d4a2d;
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.perfil-container h3 {
+    color: #3a2c1a;
+    font-size: 22px;
+    margin: 25px 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e8e8e8;
+    font-weight: 600;
+}
+
+/* Form Container */
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.form-container h2 {
+    color: #2d4a2d;
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #3a2c1a;
+}
+
+/* Formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #e8e8e8;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f8f8f8;
+    font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: none;
+    border-color: #2d4a2d;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(45, 74, 45, 0.1);
+    transform: translateY(-2px);
+}
+
+input::placeholder {
+    color: #a0a0a0;
+    transition: color 0.3s ease;
+}
+
+input:focus::placeholder {
+    color: transparent;
+}
+
+/* Select personalizado */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d4a2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 16px;
+    padding-right: 50px;
+    cursor: pointer;
+}
+
+select option {
+    padding: 12px;
+    background: white;
+    color: #333;
+}
+
+select option:checked {
+    background: #2d4a2d;
+    color: white;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-size: 14px;
+    margin: 8px;
+    box-shadow: 0 5px 15px rgba(45, 74, 45, 0.2);
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #3a5c3a 0%, #2d4a2d 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(45, 74, 45, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-red {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+}
+
+.btn-red:hover {
+    background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.4);
+}
+
+/* Botón del formulario */
+button[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #2d4a2d 0%, #3a5c3a 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    box-shadow: 0 5px 15px rgba(45, 74, 45, 0.3);
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #3a5c3a 0%, #2d4a2d 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(45, 74, 45, 0.4);
+}
+
+/* Grupo de botones del perfil */
+.perfil-container .btn {
+    margin: 5px 10px;
+    min-width: 200px;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Efectos adicionales */
+.perfil-container::before,
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, #2d4a2d, #3a2c1a, #2d4a2d);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+/* Animaciones escalonadas para los campos del formulario */
+form > * {
+    animation: fadeIn 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+form > *:nth-child(1) { animation-delay: 0.1s; }
+form > *:nth-child(2) { animation-delay: 0.2s; }
+form > *:nth-child(3) { animation-delay: 0.3s; }
+form > *:nth-child(4) { animation-delay: 0.4s; }
+form > *:nth-child(5) { animation-delay: 0.5s; }
+form > *:nth-child(6) { animation-delay: 0.6s; }
+form > *:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .dashboard {
+        max-width: 100%;
+    }
+    
+    .perfil-container,
+    .form-container {
+        padding: 25px 20px;
+    }
+    
+    .perfil-container h2 {
+        font-size: 24px;
+    }
+    
+    .form-container h2 {
+        font-size: 26px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+    
+    .btn {
+        padding: 12px 20px;
+        font-size: 13px;
+        margin: 5px;
+        min-width: 150px;
+    }
+    
+    button[type="submit"] {
+        padding: 14px;
+        font-size: 16px;
+    }
+    
+    .perfil-container .btn {
+        display: block;
+        width: calc(100% - 20px);
+        margin: 8px auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .perfil-container,
+    .form-container {
+        padding: 20px 15px;
+    }
+    
+    .perfil-container h2 {
+        font-size: 22px;
+    }
+    
+    .form-container h2 {
+        font-size: 24px;
+    }
+    
+    .perfil-container h3 {
+        font-size: 20px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+    
+    .btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+    
+    button[type="submit"] {
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+/* Estilos para el alert personalizado (opcional) */
+.alert-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #d4edda;
+    color: #155724;
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: 2px solid #c3e6cb;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
